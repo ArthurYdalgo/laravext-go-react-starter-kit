@@ -1,34 +1,55 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravext Go React Starter Kit
 
-## About Laravel
+The [Laravext React starter kit](https://github.com/arthurydalgo/laravext-react-starter-kit) on [Laravel for Go](https://github.com/laravel/go). The frontend is the same React app, file for file, and the Go backend serves the same pages and JSON endpoints, so the two kits look and behave the same.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+It includes:
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- Login with "remember me" and throttling, registration, logout
+- Password reset by email
+- Email verification
+- Password confirmation
+- A dashboard with a collapsible sidebar
+- Profile, password and appearance (light/dark) settings, and account deletion
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Requirements
 
-## Learning Laravel
+- Go 1.27
+- Node 22.18 or later
+- MySQL
+- A checkout of [laravext-go](https://github.com/arthurydalgo/laravext-go) next to this repository. It isn't published yet, so `go.mod` points at `../laravext-go`.
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+## Setup
 
-## Code of Conduct
+```sh
+cp .env.example .env        # DATABASE_URL=mysql://root@127.0.0.1:3306/laravext_go
+go run . key:generate
+go run . migrate --seed     # creates test@example.com with the password "password"
+npm install
+npm run dev                 # the Go server, a queue worker, and Vite
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Open http://localhost:8000.
 
-## Security Vulnerabilities
+Emails (password resets, verification links) are queued and go to the log with `MAIL_MAILER=log`, so `npm run dev` runs a queue worker.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## How it maps to the PHP kit
 
-## License
+| PHP kit | Here |
+| --- | --- |
+| `routes/laravext.php`, `routes/web.php` | `routes/web.go` registers the nexus pages with `resources.Laravext.Routes`, plus the pages that need their own route name or handler |
+| `routes/api.php` (with session) | The same `/api/...` endpoints, on the web group of `routes/web.go` so they share the session |
+| `app/Http/Controllers` | `handlers/` |
+| `HandleLaravextRequests::share` | `share` in `bootstrap/app.go` |
+| `@routes` (Ziggy) | `routes/ziggy.go` shares the routes as the `ziggy` prop, and `resources/js/app.tsx` gives it to `route()` from `ziggy-js` |
+| `app.blade.php` | `resources/views/app.html` |
+| Pest tests | `tests/feature`, run with `go test ./...` |
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Commands
+
+```sh
+go test ./...          # feature tests (need MySQL; they create their own test database)
+go run . route:list
+npm run build          # production assets
+npm run build:ssr      # plus the SSR bundle; set LARAVEXT_JAVASCRIPT_SERVER_SIDE_RENDERING_ENABLED=true and run npm run ssr
+npm run types:check
+```

@@ -1,6 +1,6 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with a Laravext + React + TypeScript + Tailwind frontend. It is the Go port of the Laravext React starter kit: the frontend is the same, and the Go backend answers the same routes and JSON endpoints.
 
 ## Project Layout
 
@@ -13,7 +13,10 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/nexus/` — Laravext pages. Each `page.tsx` directory is a route (`(group)` directories add no segment, `{param}` directories are parameters). `resources/resources.go` embeds the directory and builds `resources.Laravext` from `github.com/arthurydalgo/laravext-go`.
+- `resources/js/components`, `layouts`, `hooks` — the shared React UI (shadcn/ui components in `components/ui`).
+- `routes/web.go` — registers the nexus pages (`resources.Laravext.Routes`, plus pages that need their own route name or handler) and the JSON endpoints under `/api` that the pages call with axios. They are on the web group, so they share the session and CSRF cookie.
+- `routes/ziggy.go` — shares the named routes as the `ziggy` prop, so the frontend's global `route()` helper (ziggy-js) works as in the PHP kit.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands
@@ -23,7 +26,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
 - Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
+- Lint/format frontend: `npm run lint` / `npm run format`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
 
 ## Conventions
@@ -36,6 +39,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 ## Skills
 
+The skills come from the Laravel for Go starter kit, which uses Inertia. Where they mention `inertia.Render`, this application renders pages with `laravext.Render` (see the laravext-go README), and pages call JSON endpoints instead of posting Inertia forms.
+
 Load the relevant skill under `.agents/skills/` when working on these areas:
 
 - `writing-laravel-go-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Go style.
@@ -44,5 +49,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.
