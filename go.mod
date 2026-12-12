@@ -40,4 +40,7 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-require go.laravel.com v0.3.0
+require (
+	github.com/arthurydalgo/laravext-go v0.1.0
+	go.laravel.com v0.3.0
+)

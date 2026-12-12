@@ -16,7 +16,6 @@ It includes:
 - Go 1.27
 - Node 22.18 or later
 - MySQL
-- A checkout of [laravext-go](https://github.com/arthurydalgo/laravext-go) next to this repository. It isn't published yet, so `go.mod` points at `../laravext-go`.
 
 ## Setup
 
