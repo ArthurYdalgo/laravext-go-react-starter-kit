@@ -40,10 +40,4 @@ require (
 	google.golang.org/protobuf v1.36.12 // indirect
 )
 
-require (
-	github.com/arthurydalgo/laravext-go v0.0.0
-	go.laravel.com v0.3.0
-)
-
-// laravext-go is a private repository; build against a local checkout next to this one.
-replace github.com/arthurydalgo/laravext-go => ../laravext-go
+require go.laravel.com v0.3.0
